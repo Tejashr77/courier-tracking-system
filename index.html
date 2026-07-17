@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Courier & Parcel Tracking System — Live Showcase</title>
+<style>
+  :root {
+    --bg-color: #0b0c10;
+    --card-bg: #1f2833;
+    --primary: #66fcf1;
+    --primary-dim: #45a29e;
+    --text-main: #c5c6c7;
+    --text-bright: #ffffff;
+    --accent: #ff4a5a;
+  }
+  
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background-color: var(--bg-color);
+    color: var(--text-main);
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+  
+  header {
+    background: linear-gradient(135deg, #1f2833 0%, #0b0c10 100%);
+    padding: 80px 20px 60px;
+    text-align: center;
+    border-bottom: 2px solid var(--primary-dim);
+    position: relative;
+  }
+  
+  .glow-orb {
+    position: absolute;
+    width: 300px;
+    height: 300px;
+    background: radial-gradient(circle, rgba(102,252,241,0.15) 0%, rgba(0,0,0,0) 70%);
+    top: 10%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+  }
+
+  h1 {
+    font-size: 3em;
+    color: var(--text-bright);
+    margin-bottom: 15px;
+    letter-spacing: 1px;
+    font-weight: 800;
+  }
+  
+  h1 span {
+    color: var(--primary);
+    text-shadow: 0 0 10px rgba(102,252,241,0.3);
+  }
+  
+  .subtitle {
+    font-size: 1.25em;
+    color: var(--primary-dim);
+    margin-bottom: 30px;
+    font-weight: 400;
+  }
+  
+  .cta-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+  
+  .btn {
+    display: inline-block;
+    padding: 14px 28px;
+    font-size: 1em;
+    font-weight: 700;
+    text-decoration: none;
+    border-radius: 30px;
+    transition: all 0.3s ease;
+    cursor: pointer;
+  }
+  
+  .btn-primary {
+    background-color: var(--primary);
+    color: var(--bg-color);
+    box-shadow: 0 4px 15px rgba(102,252,241,0.2);
+  }
+  
+  .btn-primary:hover {
+    background-color: var(--text-bright);
+    box-shadow: 0 6px 20px rgba(102,252,241,0.4);
+    transform: translateY(-2px);
+  }
+  
+  .btn-secondary {
+    background-color: transparent;
+    color: var(--primary);
+    border: 2px solid var(--primary);
+  }
+  
+  .btn-secondary:hover {
+    background-color: rgba(102,252,241,0.1);
+    transform: translateY(-2px);
+  }
+  
+  .container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 60px 20px;
+  }
+  
+  .section-title {
+    text-align: center;
+    font-size: 2em;
+    color: var(--text-bright);
+    margin-bottom: 40px;
+    position: relative;
+  }
+  
+  .section-title::after {
+    content: '';
+    display: block;
+    width: 60px;
+    height: 3px;
+    background-color: var(--primary);
+    margin: 10px auto 0;
+  }
+  
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+    margin-bottom: 60px;
+  }
+  
+  .card {
+    background-color: var(--card-bg);
+    border-radius: 12px;
+    padding: 30px;
+    transition: all 0.3s ease;
+    border: 1px solid rgba(255,255,255,0.05);
+    position: relative;
+    overflow: hidden;
+  }
+  
+  .card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+    border-color: var(--primary-dim);
+  }
+  
+  .card-icon {
+    font-size: 2.5em;
+    margin-bottom: 15px;
+  }
+  
+  .card h3 {
+    font-size: 1.4em;
+    color: var(--text-bright);
+    margin-bottom: 10px;
+  }
+  
+  .tech-stack {
+    background-color: #121212;
+    padding: 50px 20px;
+    text-align: center;
+    border-radius: 12px;
+    border: 1px solid rgba(255,255,255,0.05);
+    margin-bottom: 60px;
+  }
+  
+  .tech-logos {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    align-items: center;
+    margin-top: 30px;
+    flex-wrap: wrap;
+  }
+  
+  .tech-badge {
+    background-color: var(--card-bg);
+    padding: 12px 24px;
+    border-radius: 8px;
+    font-weight: 700;
+    color: var(--text-bright);
+    border: 1px solid rgba(255,255,255,0.1);
+  }
+  
+  .tech-badge.mysql { border-color: #ff4a5a; color: #ff4a5a; }
+  .tech-badge.python { border-color: #306998; color: #306998; }
+  .tech-badge.tkinter { border-color: #45a29e; color: #66fcf1; }
+  
+  footer {
+    text-align: center;
+    padding: 40px 20px;
+    border-top: 1px solid rgba(255,255,255,0.05);
+    background-color: #0b0c10;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="glow-orb"></div>
+  <h1><span>Courier & Parcel</span> Tracking System</h1>
+  <p class="subtitle">A complete state-of-the-art DBMS Mini Project with Python Tkinter & MySQL</p>
+  <div class="cta-buttons">
+    <a href="report/project_report.html" class="btn btn-primary">📖 Open Project Report</a>
+    <a href="https://github.com/hygiehelm-hub/courier-tracking-system" class="btn btn-secondary">💻 View GitHub Repo</a>
+  </div>
+</header>
+
+<div class="container">
+  <div class="tech-stack">
+    <h2>Academic Technology Stack</h2>
+    <div class="tech-logos">
+      <div class="tech-badge python">Python 3.x</div>
+      <div class="tech-badge tkinter">Tkinter GUI</div>
+      <div class="tech-badge mysql">MySQL Database</div>
+    </div>
+  </div>
+
+  <h2 class="section-title">Database Modules</h2>
+  <div class="grid">
+    <div class="card">
+      <div class="card-icon">👤</div>
+      <h3>Sender Module</h3>
+      <p>Registers and manages parcel senders with contact details, address, and city coordinates. Integrated with CASCADE constraints.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">📦</div>
+      <h3>Receiver Module</h3>
+      <p>Stores distinct details of parcel recipients. Provides unique indexing for smooth mapping within the logistics chain.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">📫</div>
+      <h3>Parcel Module</h3>
+      <p>The central hub linking senders, receivers, weight classes, dispatch timelines, and live delivery status updates.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">🗺️</div>
+      <h3>Route Module</h3>
+      <p>Logistics router managing source-to-destination paths, estimated durations, physical distances, and transit modes.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">📍</div>
+      <h3>Tracking Module</h3>
+      <p>Live package tracing system listing current checkpoints, event timestamps, and delivery progress indexes.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">💳</div>
+      <h3>Payment Module</h3>
+      <p>Handles invoicing, mode selection (UPI/Card/Cash), and automatically updates parcel dispatch status via MySQL Triggers.</p>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <p>Courier &amp; Parcel Tracking System &copy; 2026</p>
+  <p style="font-size: 0.85em; color: var(--primary-dim); margin-top: 5px;">Created for Academic DBMS Mini Project</p>
+</footer>
+
+</body>
+</html>

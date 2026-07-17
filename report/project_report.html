@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Courier & Parcel Tracking System — Project Report</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Segoe UI', Arial, sans-serif; background: #0d1117; color: #c9d1d9; line-height: 1.7; }
+  .container { max-width: 1100px; margin: 0 auto; padding: 30px 20px; }
+  h1 { font-size: 2.2em; color: #e94560; text-align: center; padding: 30px 0 10px; border-bottom: 3px solid #e94560; margin-bottom: 10px; }
+  h2 { font-size: 1.5em; color: #4ecca3; margin: 40px 0 15px; border-left: 4px solid #4ecca3; padding-left: 12px; }
+  h3 { font-size: 1.15em; color: #f7c59f; margin: 20px 0 10px; }
+  p  { margin-bottom: 12px; }
+  .subtitle { text-align: center; color: #a8b2d8; margin-bottom: 30px; font-size: 1.1em; }
+  .info-box { background: #161b22; border: 1px solid #30363d; border-radius: 8px; padding: 20px 25px; margin: 20px 0; }
+  .info-box table { width: 100%; border-collapse: collapse; }
+  .info-box td { padding: 6px 12px; border-bottom: 1px solid #21262d; }
+  .info-box td:first-child { color: #4ecca3; font-weight: bold; width: 180px; }
+  section { background: #161b22; border-radius: 10px; padding: 25px 30px; margin: 25px 0; border: 1px solid #21262d; }
+  code { background: #0f3460; padding: 2px 7px; border-radius: 4px; font-family: Consolas, monospace; color: #4ecca3; font-size: 0.92em; }
+  pre { background: #0d1117; border: 1px solid #30363d; border-radius: 8px; padding: 18px; overflow-x: auto; font-family: Consolas, monospace; font-size: 0.88em; color: #c9d1d9; margin: 12px 0; line-height: 1.6; }
+  .er-diagram { display: flex; flex-wrap: wrap; gap: 16px; justify-content: center; margin: 20px 0; }
+  .entity { background: #0f3460; border: 2px solid #4ecca3; border-radius: 8px; width: 170px; padding: 0; overflow: hidden; font-size: 0.85em; }
+  .entity-title { background: #4ecca3; color: #1a1a2e; font-weight: bold; text-align: center; padding: 7px; font-size: 1em; }
+  .entity-attr { padding: 4px 10px; border-bottom: 1px solid #1a3a6e; }
+  .entity-attr.pk { color: #f7c59f; font-weight: bold; }
+  .entity-attr.fk { color: #e94560; }
+  .rel-lines { text-align: center; color: #a8b2d8; font-size: 0.9em; margin: 15px 0; }
+  ul, ol { margin-left: 25px; margin-bottom: 12px; }
+  li { margin-bottom: 5px; }
+  .badge { display: inline-block; padding: 3px 10px; border-radius: 20px; font-size: 0.8em; font-weight: bold; margin: 2px; }
+  .badge-green  { background: #1a4731; color: #4ecca3; }
+  .badge-red    { background: #4a1528; color: #e94560; }
+  .badge-orange { background: #4a3000; color: #f7c59f; }
+  .badge-purple { background: #3a1f5e; color: #b389f7; }
+  .norm-table { width: 100%; border-collapse: collapse; margin: 12px 0; }
+  .norm-table th { background: #0f3460; color: #4ecca3; padding: 9px 12px; text-align: left; }
+  .norm-table td { padding: 8px 12px; border-bottom: 1px solid #21262d; }
+  .norm-table tr:hover td { background: #1c2a3a; }
+  .schema-box { display: flex; flex-wrap: wrap; gap: 18px; justify-content: center; margin: 20px 0; }
+  .schema-entity { background: #0d1117; border: 1px solid #30363d; border-radius: 8px; min-width: 200px; overflow: hidden; }
+  .schema-title { background: #e94560; color: white; font-weight: bold; padding: 8px 14px; font-size: 0.95em; }
+  .schema-col { padding: 5px 14px; font-size: 0.82em; border-bottom: 1px solid #1c2a3a; font-family: Consolas, monospace; }
+  .schema-col .pk { color: #f7c59f; } .schema-col .fk { color: #e94560; }
+  footer { text-align: center; color: #4a5568; padding: 40px 0 20px; border-top: 1px solid #21262d; margin-top: 40px; }
+</style>
+</head>
+<body>
+<div class="container">
+
+<h1>📦 Courier & Parcel Tracking System</h1>
+<p class="subtitle">DBMS Mini Project Report | Python Tkinter + MySQL</p>
+
+<div class="info-box">
+  <table>
+    <tr><td>Project Title</td><td>Courier &amp; Parcel Tracking System</td></tr>
+    <tr><td>Technology Stack</td><td>Python 3.x, Tkinter (Frontend) | MySQL 8.x (Backend)</td></tr>
+    <tr><td>Number of Tables</td><td>6 (Sender, Receiver, Parcel, Route, Tracking, Payment)</td></tr>
+    <tr><td>SQL Features Used</td><td>INSERT, UPDATE, DELETE, ALTER, MODIFY, VIEW, TRIGGER, SELECT</td></tr>
+    <tr><td>Application Type</td><td>Desktop Application (GUI)</td></tr>
+    <tr><td>Academic Year</td><td>2025–2026</td></tr>
+  </table>
+</div>
+
+<!-- ════════ 1. INTRODUCTION ════════ -->
+<h2>1. Introduction</h2>
+<section>
+<p>The <strong>Courier &amp; Parcel Tracking System</strong> is a desktop-based database management application designed to automate and streamline the end-to-end lifecycle of courier logistics. In today's fast-paced world, courier companies handle thousands of parcels daily, and manual tracking leads to errors, delays, and customer dissatisfaction.</p>
+<p>This system provides a centralized platform to register senders and receivers, create parcel shipments, define delivery routes, track parcels in real time, and manage payments — all through an intuitive graphical user interface connected to a MySQL relational database.</p>
+<p>The application demonstrates how a relational database with proper normalization, constraints, views, and triggers can power a real-world business application.</p>
+</section>
+
+<!-- ════════ 2. OBJECTIVE ════════ -->
+<h2>2. Objectives</h2>
+<section>
+<ul>
+  <li>Design and implement a normalized relational database with 6 entities and proper FK relationships.</li>
+  <li>Build a Python Tkinter GUI that performs full CRUD operations connected live to MySQL.</li>
+  <li>Demonstrate core SQL commands: INSERT, UPDATE, DELETE, ALTER, MODIFY, VIEW, TRIGGER, SELECT.</li>
+  <li>Automate business logic using database triggers (e.g., auto-update parcel status on payment).</li>
+  <li>Provide a real-time dashboard showing record counts across all tables.</li>
+</ul>
+</section>
+
+<!-- ════════ 3. MODULES ════════ -->
+<h2>3. Modules</h2>
+<section>
+<table class="norm-table">
+  <tr><th>#</th><th>Module</th><th>Description</th></tr>
+  <tr><td>1</td><td>Sender Management</td><td>Register and manage parcel senders with contact/address info.</td></tr>
+  <tr><td>2</td><td>Receiver Management</td><td>Register and manage parcel receivers with contact/address info.</td></tr>
+  <tr><td>3</td><td>Parcel Management</td><td>Create parcels linking sender to receiver with weight, type, dates, status.</td></tr>
+  <tr><td>4</td><td>Route Management</td><td>Define delivery routes with source, destination, distance, transport mode.</td></tr>
+  <tr><td>5</td><td>Tracking Management</td><td>Record and update parcel location and delivery status at each checkpoint.</td></tr>
+  <tr><td>6</td><td>Payment Management</td><td>Record payment details; status changes trigger automatic parcel updates.</td></tr>
+  <tr><td>7</td><td>Dashboard</td><td>Displays live counts of all records across all tables from the DB.</td></tr>
+</table>
+</section>
+
+<!-- ════════ 4. ER DIAGRAM ════════ -->
+<h2>4. ER Diagram</h2>
+<section>
+<div class="er-diagram">
+  <div class="entity">
+    <div class="entity-title">SENDER</div>
+    <div class="entity-attr pk">🔑 sender_id (PK)</div>
+    <div class="entity-attr">name</div>
+    <div class="entity-attr">phone</div>
+    <div class="entity-attr">address</div>
+    <div class="entity-attr">city</div>
+    <div class="entity-attr">pincode</div>
+    <div class="entity-attr">email</div>
+  </div>
+  <div class="entity">
+    <div class="entity-title">RECEIVER</div>
+    <div class="entity-attr pk">🔑 receiver_id (PK)</div>
+    <div class="entity-attr">name</div>
+    <div class="entity-attr">phone</div>
+    <div class="entity-attr">address</div>
+    <div class="entity-attr">city</div>
+    <div class="entity-attr">pincode</div>
+    <div class="entity-attr">email</div>
+  </div>
+  <div class="entity">
+    <div class="entity-title">PARCEL</div>
+    <div class="entity-attr pk">🔑 parcel_id (PK)</div>
+    <div class="entity-attr fk">🔗 sender_id (FK)</div>
+    <div class="entity-attr fk">🔗 receiver_id (FK)</div>
+    <div class="entity-attr">weight</div>
+    <div class="entity-attr">type</div>
+    <div class="entity-attr">dispatch_date</div>
+    <div class="entity-attr">delivery_date</div>
+    <div class="entity-attr">status</div>
+    <div class="entity-attr">notes</div>
+  </div>
+  <div class="entity">
+    <div class="entity-title">ROUTE</div>
+    <div class="entity-attr pk">🔑 route_id (PK)</div>
+    <div class="entity-attr">source</div>
+    <div class="entity-attr">destination</div>
+    <div class="entity-attr">distance</div>
+    <div class="entity-attr">estimated_time</div>
+    <div class="entity-attr">transport_mode</div>
+  </div>
+  <div class="entity">
+    <div class="entity-title">TRACKING</div>
+    <div class="entity-attr pk">🔑 tracking_id (PK)</div>
+    <div class="entity-attr fk">🔗 parcel_id (FK)</div>
+    <div class="entity-attr fk">🔗 route_id (FK)</div>
+    <div class="entity-attr">current_location</div>
+    <div class="entity-attr">tracking_date</div>
+    <div class="entity-attr">delivery_status</div>
+  </div>
+  <div class="entity">
+    <div class="entity-title">PAYMENT</div>
+    <div class="entity-attr pk">🔑 payment_id (PK)</div>
+    <div class="entity-attr fk">🔗 parcel_id (FK)</div>
+    <div class="entity-attr">amount</div>
+    <div class="entity-attr">payment_mode</div>
+    <div class="entity-attr">payment_status</div>
+    <div class="entity-attr">payment_date</div>
+  </div>
+</div>
+<div class="rel-lines">
+  <strong>Relationships:</strong>
+  Sender ──(1:N)──&gt; Parcel &nbsp;|&nbsp;
+  Receiver ──(1:N)──&gt; Parcel &nbsp;|&nbsp;
+  Parcel ──(1:N)──&gt; Tracking &nbsp;|&nbsp;
+  Route ──(1:N)──&gt; Tracking &nbsp;|&nbsp;
+  Parcel ──(1:1)──&gt; Payment
+</div>
+</section>
+
+<!-- ════════ 5. SCHEMA DIAGRAM ════════ -->
+<h2>5. Schema Diagram</h2>
+<section>
+<div class="schema-box">
+  <div class="schema-entity">
+    <div class="schema-title">Sender</div>
+    <div class="schema-col"><span class="pk">sender_id INT PK AUTO_INCREMENT</span></div>
+    <div class="schema-col">name VARCHAR(100) NOT NULL</div>
+    <div class="schema-col">phone VARCHAR(20) NOT NULL UNIQUE</div>
+    <div class="schema-col">address VARCHAR(255) NOT NULL</div>
+    <div class="schema-col">city VARCHAR(100) NOT NULL</div>
+    <div class="schema-col">pincode VARCHAR(10) NOT NULL</div>
+    <div class="schema-col">email VARCHAR(150)</div>
+  </div>
+  <div class="schema-entity">
+    <div class="schema-title">Receiver</div>
+    <div class="schema-col"><span class="pk">receiver_id INT PK AUTO_INCREMENT</span></div>
+    <div class="schema-col">name VARCHAR(100) NOT NULL</div>
+    <div class="schema-col">phone VARCHAR(20) NOT NULL UNIQUE</div>
+    <div class="schema-col">address VARCHAR(255) NOT NULL</div>
+    <div class="schema-col">city VARCHAR(100) NOT NULL</div>
+    <div class="schema-col">pincode VARCHAR(10) NOT NULL</div>
+    <div class="schema-col">email VARCHAR(150)</div>
+  </div>
+  <div class="schema-entity">
+    <div class="schema-title">Parcel</div>
+    <div class="schema-col"><span class="pk">parcel_id INT PK AUTO_INCREMENT</span></div>
+    <div class="schema-col"><span class="fk">sender_id INT FK→Sender</span></div>
+    <div class="schema-col"><span class="fk">receiver_id INT FK→Receiver</span></div>
+    <div class="schema-col">weight DECIMAL(10,3) NOT NULL</div>
+    <div class="schema-col">type VARCHAR(50) NOT NULL</div>
+    <div class="schema-col">dispatch_date DATE NOT NULL</div>
+    <div class="schema-col">delivery_date DATE</div>
+    <div class="schema-col">status VARCHAR(50)</div>
+    <div class="schema-col">notes TEXT</div>
+  </div>
+  <div class="schema-entity">
+    <div class="schema-title">Route</div>
+    <div class="schema-col"><span class="pk">route_id INT PK AUTO_INCREMENT</span></div>
+    <div class="schema-col">source VARCHAR(100) NOT NULL</div>
+    <div class="schema-col">destination VARCHAR(100) NOT NULL</div>
+    <div class="schema-col">distance DECIMAL(10,2) NOT NULL</div>
+    <div class="schema-col">estimated_time VARCHAR(50) NOT NULL</div>
+    <div class="schema-col">transport_mode VARCHAR(50) NOT NULL</div>
+  </div>
+  <div class="schema-entity">
+    <div class="schema-title">Tracking</div>
+    <div class="schema-col"><span class="pk">tracking_id INT PK AUTO_INCREMENT</span></div>
+    <div class="schema-col"><span class="fk">parcel_id INT FK→Parcel</span></div>
+    <div class="schema-col"><span class="fk">route_id INT FK→Route</span></div>
+    <div class="schema-col">current_location VARCHAR(150)</div>
+    <div class="schema-col">tracking_date DATETIME</div>
+    <div class="schema-col">delivery_status VARCHAR(50)</div>
+  </div>
+  <div class="schema-entity">
+    <div class="schema-title">Payment</div>
+    <div class="schema-col"><span class="pk">payment_id INT PK AUTO_INCREMENT</span></div>
+    <div class="schema-col"><span class="fk">parcel_id INT FK→Parcel</span></div>
+    <div class="schema-col">amount DECIMAL(12,2) NOT NULL</div>
+    <div class="schema-col">payment_mode VARCHAR(50) NOT NULL</div>
+    <div class="schema-col">payment_status VARCHAR(50) NOT NULL</div>
+    <div class="schema-col">payment_date DATE NOT NULL</div>
+  </div>
+</div>
+</section>
+
+<!-- ════════ 6. NORMALIZATION ════════ -->
+<h2>6. Normalization</h2>
+<section>
+<h3>First Normal Form (1NF)</h3>
+<p>All tables satisfy 1NF: every attribute contains only atomic (indivisible) values, there are no repeating groups, and every row is uniquely identified by a primary key.</p>
+<p><em>Example:</em> The Sender table has one phone number per cell, not a comma-separated list.</p>
+
+<h3>Second Normal Form (2NF)</h3>
+<p>All tables are in 2NF: they are in 1NF and every non-key attribute is fully functionally dependent on the entire primary key (no partial dependencies). Since all primary keys are single-column surrogate keys (AUTO_INCREMENT), partial dependency is not possible.</p>
+
+<h3>Third Normal Form (3NF)</h3>
+<p>All tables are in 3NF: they are in 2NF and there are no transitive dependencies between non-key attributes.</p>
+<table class="norm-table">
+  <tr><th>Table</th><th>Potential Violation</th><th>Resolution</th></tr>
+  <tr><td>Parcel</td><td>Sender city might depend on sender_id, not parcel_id</td><td>Sender details are stored only in the Sender table; Parcel references via FK</td></tr>
+  <tr><td>Tracking</td><td>Route source/destination could be repeated</td><td>Route details stored only in Route table; Tracking references via FK</td></tr>
+  <tr><td>Payment</td><td>Parcel weight could determine amount</td><td>Amount is independently set per payment; no transitive dependency</td></tr>
+</table>
+<p>✅ All 6 tables are in <strong>Third Normal Form (3NF)</strong>. Data redundancy is minimized through proper use of foreign keys and relational decomposition.</p>
+</section>
+
+<!-- ════════ 7. SQL COMMANDS ════════ -->
+<h2>7. SQL Commands Demonstrated</h2>
+<section>
+<h3>CREATE TABLE</h3>
+<pre>CREATE TABLE Sender (
+    sender_id  INT AUTO_INCREMENT PRIMARY KEY,
+    name       VARCHAR(100) NOT NULL,
+    phone      VARCHAR(15)  NOT NULL UNIQUE,
+    address    VARCHAR(255) NOT NULL,
+    city       VARCHAR(100) NOT NULL,
+    pincode    VARCHAR(10)  NOT NULL
+);</pre>
+
+<h3>INSERT</h3>
+<pre>INSERT INTO Sender (name, phone, address, city, pincode) VALUES
+('Rajesh Kumar', '9876543210', '12, MG Road', 'Mumbai', '400001'),
+('Priya Sharma', '9823456781', '45, Gandhi Nagar', 'Delhi', '110001'),
+('Amit Verma',   '9912345678', '78, Lake View',    'Pune',  '411001');</pre>
+
+<h3>UPDATE</h3>
+<pre>-- Update parcel status to Delivered
+UPDATE Parcel SET status='Delivered', delivery_date='2026-05-14'
+WHERE parcel_id = 6;
+
+-- Mark payment as Paid (triggers auto-update on Parcel)
+UPDATE Payment SET payment_status='Paid' WHERE payment_id = 3;</pre>
+
+<h3>DELETE</h3>
+<pre>-- Delete a tracking record
+DELETE FROM Tracking WHERE tracking_id = 6;
+
+-- Delete a payment record
+DELETE FROM Payment WHERE payment_id = 5;</pre>
+
+<h3>ALTER TABLE</h3>
+<pre>-- Add email column to Sender
+ALTER TABLE Sender ADD COLUMN email VARCHAR(150);
+
+-- Add notes column to Parcel
+ALTER TABLE Parcel ADD COLUMN notes TEXT;</pre>
+
+<h3>MODIFY COLUMN</h3>
+<pre>-- Increase phone field width
+ALTER TABLE Sender MODIFY COLUMN phone VARCHAR(20) NOT NULL;
+
+-- Increase amount precision
+ALTER TABLE Payment MODIFY COLUMN amount DECIMAL(12,2) NOT NULL;</pre>
+
+<h3>VIEW</h3>
+<pre>CREATE OR REPLACE VIEW parcel_summary_view AS
+SELECT
+    p.parcel_id,
+    s.name  AS sender_name,   s.city AS sender_city,
+    r.name  AS receiver_name, r.city AS receiver_city,
+    p.weight, p.type, p.dispatch_date, p.status,
+    pay.amount, pay.payment_mode, pay.payment_status,
+    t.current_location, t.delivery_status
+FROM Parcel p
+JOIN Sender   s   ON p.sender_id   = s.sender_id
+JOIN Receiver r   ON p.receiver_id = r.receiver_id
+LEFT JOIN Payment  pay ON p.parcel_id = pay.parcel_id
+LEFT JOIN Tracking t   ON p.parcel_id = t.parcel_id;</pre>
+
+<h3>TRIGGER</h3>
+<pre>DELIMITER $$
+CREATE TRIGGER trg_payment_status_update
+AFTER UPDATE ON Payment
+FOR EACH ROW
+BEGIN
+    IF NEW.payment_status = 'Paid' AND OLD.payment_status != 'Paid' THEN
+        UPDATE Parcel SET status = 'Ready to Dispatch'
+        WHERE parcel_id = NEW.parcel_id AND status = 'Pending';
+    END IF;
+END$$
+DELIMITER ;</pre>
+
+<h3>SELECT (with JOIN)</h3>
+<pre>-- Full parcel info with sender and receiver names
+SELECT p.parcel_id, s.name AS sender, r.name AS receiver,
+       p.weight, p.status
+FROM Parcel p
+JOIN Sender s   ON p.sender_id   = s.sender_id
+JOIN Receiver r ON p.receiver_id = r.receiver_id;
+
+-- Count parcels by status
+SELECT status, COUNT(*) AS total FROM Parcel GROUP BY status;
+
+-- Query the view
+SELECT * FROM parcel_summary_view;</pre>
+</section>
+
+<!-- ════════ 8. TABLE RELATIONSHIPS ════════ -->
+<h2>8. Table Relationships</h2>
+<section>
+<table class="norm-table">
+  <tr><th>Relationship</th><th>Type</th><th>FK Column</th><th>Constraint</th></tr>
+  <tr><td>Sender → Parcel</td><td>One-to-Many</td><td>Parcel.sender_id</td><td>ON DELETE CASCADE</td></tr>
+  <tr><td>Receiver → Parcel</td><td>One-to-Many</td><td>Parcel.receiver_id</td><td>ON DELETE CASCADE</td></tr>
+  <tr><td>Parcel → Tracking</td><td>One-to-Many</td><td>Tracking.parcel_id</td><td>ON DELETE CASCADE</td></tr>
+  <tr><td>Route → Tracking</td><td>One-to-Many</td><td>Tracking.route_id</td><td>ON DELETE CASCADE</td></tr>
+  <tr><td>Parcel → Payment</td><td>One-to-One</td><td>Payment.parcel_id</td><td>ON DELETE CASCADE</td></tr>
+</table>
+<p><strong>No table is isolated.</strong> All 6 tables are connected through foreign key relationships forming a connected relational graph.</p>
+</section>
+
+<!-- ════════ 9. CONCLUSION ════════ -->
+<h2>9. Conclusion</h2>
+<section>
+<p>The <strong>Courier &amp; Parcel Tracking System</strong> successfully demonstrates the integration of a relational MySQL database with a Python Tkinter desktop frontend. The project achieves all academic requirements:</p>
+<ul>
+  <li>✅ 6 tables, each with 6+ attributes and 5+ records</li>
+  <li>✅ All tables related via Primary Key and Foreign Key constraints</li>
+  <li>✅ Full SQL coverage: INSERT, UPDATE, DELETE, ALTER, MODIFY, VIEW, TRIGGER, SELECT</li>
+  <li>✅ Live synchronization: all frontend CRUD operations instantly reflect in MySQL</li>
+  <li>✅ Database trigger auto-updates Parcel status when payment is marked Paid</li>
+  <li>✅ All tables normalized to 3NF</li>
+  <li>✅ User-friendly dark-themed desktop GUI with tabbed navigation</li>
+</ul>
+<p>This project provides a solid foundation that can be extended with features such as SMS notifications, barcode generation, report exports, and role-based access control in a production environment.</p>
+</section>
+
+<footer>
+  <p>Courier &amp; Parcel Tracking System &mdash; DBMS Mini Project &copy; 2026</p>
+  <p style="margin-top:6px;">Python 3.x + Tkinter &nbsp;|&nbsp; MySQL 8.x &nbsp;|&nbsp; Academic Submission</p>
+</footer>
+
+</div>
+</body>
+</html>
